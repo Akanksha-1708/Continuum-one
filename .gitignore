@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Local database and secrets: never commit these
+*.db
+.env
+# Node
+node_modules/
+frontend/dist/
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
