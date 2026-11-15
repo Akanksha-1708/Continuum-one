@@ -1,15 +1,9 @@
-# Python
-.venv/
-__pycache__/
-*.pyc
-.pytest_cache/
-# Local database and secrets: never commit these
-*.db
-.env
-# Node
-node_modules/
-frontend/dist/
-# OS / editor
-.DS_Store
-.idea/
-.vscode/
+fastapi==0.162.7
+httpx==0.28.1
+pydantic==2.14.3
+pytest==9.2.0
+python-dotenv==1.2.4
+python-multipart==0.0.33
+SQLAlchemy==2.1.8
+starlette==1.10.0
+uvicorn==0.54.0
