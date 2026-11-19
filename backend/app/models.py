@@ -53,3 +53,13 @@ class Claim(Base):
     severity:Mapped[str]=mapped_column(String(8),default="") # high|medium|low(risks)
     origin:Mapped[str]=mapped_column(String(8),default="rules") # rules|ai
     workspace:Mapped[Workspace]=relationship(back_populates="claims")
+    evidence:Mapped[list["Evidence"]]=relationship(cascade="all,delete-orphan",back_populates="claim")
+
+class Evidence(Base):
+    __tablename__="evidence"
+    id:Mapped[int]=mapped_column(primary_key=True)
+    claim_id:Mapped[int]=mapped_column(ForeignKey("claims.id"))
+    source_id:Mapped[int]=mapped_column(ForeignKey("sources.id"))
+    quote:Mapped[str]=mapped_column(Text,default="")
+    claim:Mapped[Claim]=relationship(back_populates="evidence")
+    
