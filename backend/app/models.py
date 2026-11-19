@@ -18,6 +18,7 @@ class Workspace(Base):
     # true when loaded from the offline demo data
     created_at:Mapped[datetime]=mapped_column(DateTime(timezone=True),default=now)
     sources: Mapped[list["Source"]]=relationship(cascade="all,delete-orphan",back_populates="workspace")
+    claims:Mapped[list["Claim"]]=relationship(cascade="all,delete-orphan",back_populates="workspace")
 
 class Source(Base):
     """One piece of evidence: an issue, pull request, commit or uploaded document."""
@@ -36,3 +37,19 @@ class Source(Base):
     created_at:Mapped[datetime|None]=mapped_column(DateTime(timezone=True),nullable=True)
     updated_at:Mapped[datetime|None]=mapped_column(DateTime(timezone=True),nullable=True)
     workspace:Mapped[Workspace]=relationship(back_populates="sources")
+
+class Claim(Base):
+    __tablename__="claims"
+    id:Mapped[int]=mapped_column(primary_key=True)
+    workspace_id:Mapped[int]=mapped_column(ForeignKey("workspaces.id"))
+    section:Mapped[str]=mapped_column(String(30)) # state|decision|risks|actions
+    text:Mapped[str]=mapped_column(String(500))
+    # how well the evidence supports it: support|inferred|missing|conflict
+    support:Mapped[str]=mapped_column(String(12))
+    detail:Mapped[str]=mapped_column(Text,default="") # why: e.g. which sources disagree
+    # reviewer decision: pending|accepted||rejected|conflict_kept
+    review:Mapped[str]=mapped_column(String(14),default="pending")
+    note:Mapped[str]=mapped_column(Text,default="")
+    severity:Mapped[str]=mapped_column(String(8),default="") # high|medium|low(risks)
+    origin:Mapped[str]=mapped_column(String(8),default="rules") # rules|ai
+    workspace:Mapped[Workspace]=relationship(back_populates="claims")
