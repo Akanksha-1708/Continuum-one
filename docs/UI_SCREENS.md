@@ -2,10 +2,9 @@
 
 ## Status and design basis
 
-All screens in this document are **PLANNED**. This specification is based on
-the written screen requirements in Section 11 of the Continuum One master build
-prompt. No Figma file has been provided or inspected, so this document does not
-claim to reproduce a Figma design. The frontend is not yet implemented.
+All screens in this document are **PLANNED**. This document defines the
+interface requirements for Continuum One. No Figma design has been used as a
+source for this screen inventory, and the frontend is not yet implemented.
 
 The application is planned as a light-theme React interface connected to the
 backend API. The screen descriptions define user tasks and required information;

@@ -2,12 +2,9 @@
 
 ## Status and scope
 
-This document describes the intended architecture from the Continuum One master
-build prompt and records the existing repository as verified so far. The initial
-workspace inspection found no project checkout. The user then identified the
-existing repository, `Akanksha-1708/Continuum-one`, and the local workspace was
-connected to its `main` branch. No new GitHub repository was created and no
-remote content was changed.
+Continuum One is developed in the existing `Akanksha-1708/Continuum-one`
+repository. This document describes the planned architecture and distinguishes
+it from the implementation that is currently present.
 
 The existing repository contains early backend setup and SQLAlchemy models for
 workspaces, sources, claims, and evidence. A syntax check and an in-memory
@@ -141,8 +138,8 @@ Every component in this section is **PLANNED**.
 
 ## Technology choices
 
-These are master-prompt choices and are **PLANNED**, not installed or verified
-in the current workspace.
+These are the planned technology choices. They are **PLANNED**, not installed
+or verified in the current workspace.
 
 | Area | Planned technology | Reason and boundary |
 |---|---|---|
@@ -151,7 +148,7 @@ in the current workspace.
 | Document handling | `pypdf` or `pdfplumber`, plus Markdown/plain-text readers | Extract uploaded text while preserving source identity and offsets where possible. |
 | Local semantic retrieval | `sentence-transformers` and ChromaDB | Local embeddings and vector search; metadata permissions are applied before search. |
 | LLM orchestration | Provider interface, Gemini free tier, optional Ollama, deterministic mock; LangGraph for explicit pipeline/checkpoint flow | Keep deterministic functions separate from model calls; cache responses by provider/model/prompt hash and log call/token metadata without secrets. |
-| Frontend | React, Vite, TypeScript, Tailwind CSS, React Router, TanStack Query | Typed light-theme web interface connected to the API. No Figma file is assumed; screen requirements in the master prompt are the design basis unless access is explicitly provided and approved. |
+| Frontend | React, Vite, TypeScript, Tailwind CSS, React Router, TanStack Query | Typed light-theme web interface connected to the API. The written requirements in `docs/UI_SCREENS.md` define the screens; no Figma design has been used. |
 | Quality tooling | `pytest`, `ruff`, Makefile targets | Unit and integration checks for logic, API boundaries, security filters, and evaluation metrics. |
 | Evaluation | Python scripts, JSON benchmark cases, CSV/Markdown outputs | Reproducible system comparison and paper-ready tables from recorded runs. |
 
@@ -224,7 +221,7 @@ layout is a target boundary, not a request to scaffold all directories now.
 
 ## Phase alignment and current status
 
-The intended build order follows the master prompt:
+The intended build order follows the project roadmap:
 
 0. Workspace verification, architecture/UI/status/progress documentation, and
    individually approved tooling and application foundations.

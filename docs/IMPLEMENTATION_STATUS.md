@@ -1,7 +1,7 @@
 # Continuum One Implementation Status
 
-This file records verified implementation state for the Continuum One master
-build prompt. A directory or filename alone does not make a feature
+This file tracks Continuum One's implementation against its product and
+evaluation requirements. A directory or filename alone does not make a feature
 implemented. `IMPLEMENTED` means the feature was inspected and met its relevant
 acceptance checks; `PARTIAL` means some real work exists but the acceptance
 checks are incomplete; `PLANNED` means it has not been implemented and
@@ -16,11 +16,11 @@ the current verified state, not a claim that the project is complete.
 | Phase | Feature | Status | Verified state / remaining acceptance work |
 |---|---|---|---|
 | 0 | Workspace and existing repository verification | IMPLEMENTED | Inspected the existing repository and attached the local workspace to its `main` branch. No new GitHub repository was created. |
-| 0 | Architecture documentation | IMPLEMENTED | `docs/ARCHITECTURE.md` describes planned product and evaluation architecture and records the verified partial backend state. Reviewed against the master prompt. |
-| 0 | UI screen requirements | IMPLEMENTED | `docs/UI_SCREENS.md` lists the ten required screens, identifies the written prompt as its basis, and records that Figma was not inspected. Reviewed against Section 11. |
+| 0 | Architecture documentation | IMPLEMENTED | `docs/ARCHITECTURE.md` describes planned product and evaluation architecture and records the verified partial backend state. Reviewed against the project's scope and technical requirements. |
+| 0 | UI screen requirements | IMPLEMENTED | `docs/UI_SCREENS.md` lists the ten planned screens and records that no Figma design was used. Reviewed against the product's screen requirements. |
 | 0 | Implementation status baseline | IMPLEMENTED | This document records verified and planned work without treating files as proof of completion. |
 | 0 | Progress log | PLANNED | `docs/PROGRESS.md` has not been created. Add the phase entry when Phase 0 is complete and its checks have actually run. |
-| 0 | Repository tooling and setup | PARTIAL | `.gitignore`, `backend/.env.example`, and `backend/requirements.txt` exist. There is no Makefile or verified lint/test configuration; the environment template also lists providers beyond the master prompt's Gemini/Ollama/mock plan. |
+| 0 | Repository tooling and setup | PARTIAL | `.gitignore`, `backend/.env.example`, and `backend/requirements.txt` exist. There is no Makefile or verified lint/test configuration; the environment template lists Mistral and Groq, which are outside the current Gemini/Ollama/mock provider plan. |
 | 0 | Runnable backend foundation | PARTIAL | SQLAlchemy engine/session code and initial models exist. No FastAPI application entry point, routes, or runnable backend setup has been verified. |
 | 0 | Frontend foundation | PLANNED | No frontend application or setup is present. |
 | 1 | Relational data model and migrations | PARTIAL | Models exist for `workspaces`, `sources`, `claims`, and `evidence`. Their metadata created four tables on an in-memory SQLite engine. Required users, memberships, chunks, work items, conflicts, handovers, handover claims, audit records, and migrations are not present. Automated model tests are also absent. |
