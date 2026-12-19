@@ -7,7 +7,7 @@ else
 VENV_PYTHON := $(VENV_DIR)/bin/python
 endif
 
-.PHONY: env lint test check
+.PHONY: env lint test check run
 
 env:
 	$(PYTHON) -m venv $(VENV_DIR)
@@ -20,3 +20,6 @@ test:
 	$(VENV_PYTHON) -m pytest backend/tests -q
 
 check: lint test
+
+run:
+	$(VENV_PYTHON) -m uvicorn app.main:app --app-dir backend --reload
